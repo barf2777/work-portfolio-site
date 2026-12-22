@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fleet observability (Prometheus + Grafana) — Nikolai Karbovskyi</title>
-  <meta name="description" content="Prometheus + Grafana for the router fleet; alerts verified end-to-end." />
+  <title>Prometheus and Grafana monitoring — Nikolai Karbovskyi</title>
+  <meta name="description" content="Prometheus and Grafana for the RouterOS inventory, the Proxmox nodes, and the backup hosts. Slack alerts were fired once to prove the route." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,35 +18,41 @@
       <li><a href="../index.html#work">Case studies</a></li>
       <li><a href="../index.html#stack">Stack</a></li>
     </ul>
+    <div class="lang-switch">
+      <a href="fleet-observability.html" hreflang="en" lang="en" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../uk/work/fleet-observability.html" hreflang="uk" lang="uk">UA</a>
+    </div>
   </nav>
   <header class="case-hero" id="main">
     <a class="back" href="../index.html#work">← Case studies</a>
-    <h1>Fleet observability (Prometheus + Grafana)</h1>
-    <div class="case-meta"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">MikroTik exporters</span><span class="tag">Slack</span><span class="tag">Ansible</span></div>
-    <p class="case-scale"><span>Scale</span> ~50 RouterOS devices scraped · hypervisor and backup hosts alongside · dashboards and Slack alerts deployed from one Ansible repo</p>
+    <h1>Prometheus and Grafana monitoring</h1>
+    <div class="case-meta"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">RouterOS</span></div>
   </header>
   <article class="case-body">
+<h2>Scale</h2>
+<p>RouterOS metrics for the management addresses in the Git inventory (54 devices, 51 deployed), plus the Proxmox VE nodes and the backup hosts · dashboards and Slack alerts deployed with Ansible</p>
 <h2>Situation</h2>
-<p>Campus already had a traditional NMS. Router and hypervisor visibility for the ops day-to-day was thin: CPU/WAN pain showed up as tickets, not graphs. Alerts were uneven (some Slack paths dead, some media types disabled).</p>
+<p>A network management system was already in place. Day-to-day graphs for routers and hypervisor hosts were thin, so CPU and WAN problems arrived as user reports. Some alert routes to Slack were broken, and some notification types were disabled.</p>
 <h2>Task</h2>
-<p>Stand up a Prometheus/Grafana stack for the MikroTik fleet and related hosts, with actionable Slack alerts and an idempotent Ansible deploy path.</p>
+<p>Run Prometheus and Grafana for those hosts, with Slack alerts that had been fired once on purpose, and deploy the stack with Ansible.</p>
 <h2>Approach</h2>
 <ol>
-<li><strong>Stable scrape keys</strong> — router metrics keyed by mgmt IP so renaming RouterOS identity does not break history.</li>
-<li><strong>Explicit add-router workflow</strong> — pass IPs; do not pretend inventory auto-discovery is safe.</li>
-<li><strong>Alert path end-to-end</strong> — Alertmanager → Slack templates; verify with a controlled fire, not “config looks fine.”</li>
-<li><strong>Dashboards by role</strong> — fleet overview, DHCP churn approximations, WireGuard peer health where enabled.</li>
-<li><strong>Document cross-repo risks</strong> — monitoring playbooks assume sibling checkouts and vaulted secrets.</li>
+<li>Key RouterOS metrics by management IP, so an identity rename does not break Prometheus history.</li>
+<li>Add a router by passing its address. Do not discover targets by scanning the subnet.</li>
+<li>Alertmanager sends to Slack. Confirm the route by firing a controlled alert.</li>
+<li>Dashboards cover the fleet, DHCP lease churn, and WireGuard peer state where WireGuard is enabled.</li>
+<li>Secrets stay in Ansible Vault. The playbooks expect the inventory checkout next to the monitoring repository.</li>
 </ol>
 <h2>Result</h2>
 <ul>
-<li>Fleet dashboards and Slack alerts for down jobs / storage / backup signals.</li>
-<li>Operators can see per-router load and lease churn without WinBox hopping.</li>
-<li>Playbooks are re-runnable; secrets stay in vault, not Git.</li>
+<li>Dashboards and Slack alerts cover down targets, disk, and backup signals.</li>
+<li>Load and DHCP lease churn for a router are visible without opening WinBox on that device.</li>
+<li>The playbooks can be run again. Secrets are not in Git.</li>
 </ul>
   </article>
   <footer class="site-footer">
-    <div><strong>Nikolai Karbovskyi</strong> · anonymized on-prem campus work</div>
+    <div><strong>Nikolai Karbovskyi</strong> · systems and network</div>
     <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
   </footer>
 </body>

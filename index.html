@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nikolai Karbovskyi — Systems &amp; network engineering</title>
-  <meta name="description" content="Anonymized case studies from on-prem campus infrastructure: Active Directory, MikroTik, Proxmox, observability." />
+  <meta name="description" content="On-prem campus work: Active Directory Domain Services, MikroTik RouterOS, Proxmox VE, Prometheus." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -17,103 +17,106 @@
       <li><a href="#work">Case studies</a></li>
       <li><a href="#stack">Stack</a></li>
     </ul>
+    <div class="lang-switch">
+      <a href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="uk/index.html" hreflang="uk" lang="uk">UA</a>
+    </div>
   </nav>
 
   <main class="page" id="main">
     <header class="page-header">
       <h1>Nikolai Karbovskyi</h1>
-      <p>On-prem systems and network work: Active Directory, MikroTik, Proxmox, monitoring. Case studies are anonymized — no employer names or internal addresses.</p>
+      <p>Systems and network administration for an on-prem campus: Active Directory Domain Services, MikroTik RouterOS, Proxmox VE, and Prometheus.</p>
       <p class="meta-line">Ukraine · EET · remote-ready · English C1 (technical)</p>
     </header>
 
     <section class="section" aria-label="Scale">
       <ul class="figures">
-        <li><strong>~50</strong> RouterOS devices under Git-tracked config</li>
-        <li><strong>~25</strong> routed VLANs across a multi-building campus</li>
-        <li><strong>4+1</strong> Proxmox nodes in production, plus a lab cluster</li>
-        <li><strong>~30</strong> virtual guests, backed up and restore-tested</li>
+        <li>Operated <strong>54</strong> RouterOS devices from a Git inventory (<strong>51</strong> deployed)</li>
+        <li>Routed <strong>20</strong> VLANs on the campus core</li>
+        <li>Operated a <strong>4-node</strong> Proxmox VE cluster and a separate lab cluster</li>
       </ul>
     </section>
 
     <section class="section" id="work">
       <h2>Case studies</h2>
-      <p>Sanitized for hiring. Site-identifying detail stays private.</p>
       <ul class="work-list">
 <li>
           <a href="work/vlan-ad-cutover.html">
-            <div class="work-title">VLAN and Active Directory cutover</div>
-            <p class="work-blurb">Move identity and file services onto a dedicated VLAN; VPN-only admin.</p>
-            <div class="work-tags"><span class="tag">Active Directory</span><span class="tag">DNS</span><span class="tag">DFS</span><span class="tag">MikroTik firewall</span></div>
+            <div class="work-title">Active Directory and server VLAN cutover</div>
+            <p class="work-blurb">Moved domain controllers and file servers onto a dedicated VLAN. Remote administration is WireGuard only.</p>
+            <div class="work-tags"><span class="tag">Active Directory Domain Services</span><span class="tag">DNS</span><span class="tag">DFS</span><span class="tag">WireGuard</span></div>
           </a>
         </li>
 <li>
           <a href="work/network-as-code.html">
-            <div class="work-title">Network as code (MikroTik fleet)</div>
-            <p class="work-blurb">Git-tracked RouterOS exports and inventory that matches live DHCP.</p>
-            <div class="work-tags"><span class="tag">RouterOS</span><span class="tag">Git</span><span class="tag">inventory</span><span class="tag">CAPsMAN</span></div>
+            <div class="work-title">Git-tracked RouterOS configuration</div>
+            <p class="work-blurb">An Ansible playbook exports every RouterOS device in the inventory. A redaction script strips credentials and CAPsMAN noise before Git stores the text config.</p>
+            <div class="work-tags"><span class="tag">RouterOS</span><span class="tag">Git</span><span class="tag">Ansible</span><span class="tag">CAPsMAN</span></div>
           </a>
         </li>
 <li>
           <a href="work/backup-visibility.html">
-            <div class="work-title">Backup visibility and scrape pitfalls</div>
-            <p class="work-blurb">Make backup health scrapeable; catch firewalld holes.</p>
-            <div class="work-tags"><span class="tag">PBS</span><span class="tag">file backup</span><span class="tag">node_exporter</span><span class="tag">firewalld</span></div>
+            <div class="work-title">Backup monitoring</div>
+            <p class="work-blurb">Prometheus scrapes of the backup hosts, including the firewalld hole that made a local exporter look down.</p>
+            <div class="work-tags"><span class="tag">Proxmox Backup Server</span><span class="tag">node_exporter</span><span class="tag">firewalld</span><span class="tag">Prometheus</span></div>
           </a>
         </li>
 <li>
           <a href="work/fleet-observability.html">
-            <div class="work-title">Fleet observability (Prometheus + Grafana)</div>
-            <p class="work-blurb">Prometheus + Grafana for the router fleet; alerts verified end-to-end.</p>
-            <div class="work-tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">MikroTik exporters</span></div>
+            <div class="work-title">Prometheus and Grafana monitoring</div>
+            <p class="work-blurb">Prometheus and Grafana for the RouterOS inventory, the Proxmox nodes, and the backup hosts. Slack alerts were fired once to prove the route.</p>
+            <div class="work-tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">RouterOS</span></div>
           </a>
         </li>
 <li>
           <a href="work/capsman-wifi-fleet.html">
-            <div class="work-title">Controller-managed Wi‑Fi (CAPsMAN)</div>
-            <p class="work-blurb">Controller-managed SSIDs/VLANs — change once, provision many.</p>
-            <div class="work-tags"><span class="tag">MikroTik</span><span class="tag">CAPsMAN</span><span class="tag">VLAN-aware SSIDs</span><span class="tag">fleet provisioning</span></div>
+            <div class="work-title">CAPsMAN Wi-Fi</div>
+            <p class="work-blurb">SSIDs and client VLANs pushed from CAPsMAN. One controller change is one change.</p>
+            <div class="work-tags"><span class="tag">CAPsMAN</span><span class="tag">RouterOS</span><span class="tag">VLAN</span><span class="tag">DHCP</span></div>
           </a>
         </li>
 <li>
           <a href="work/proxmox-cluster-lifecycle.html">
-            <div class="work-title">Proxmox cluster lifecycle</div>
-            <p class="work-blurb">Quorum, PBS restores, and upgrade discipline on bare metal.</p>
-            <div class="work-tags"><span class="tag">Proxmox VE</span><span class="tag">quorum</span><span class="tag">PBS</span><span class="tag">upgrades</span></div>
+            <div class="work-title">Proxmox VE cluster</div>
+            <p class="work-blurb">A 4-node Proxmox VE cluster with quorum, Proxmox Backup Server, and a restore before the backup is treated as good.</p>
+            <div class="work-tags"><span class="tag">Proxmox VE</span><span class="tag">quorum</span><span class="tag">Proxmox Backup Server</span><span class="tag">ZFS</span></div>
           </a>
         </li>
 <li>
           <a href="work/file-services-migration.html">
-            <div class="work-title">File services &amp; DFS migration</div>
-            <p class="work-blurb">DFS/DFSR foot-guns and pairing shares with the right backup.</p>
-            <div class="work-tags"><span class="tag">DFS</span><span class="tag">DFSR</span><span class="tag">file backup</span><span class="tag">brownfield cutover</span></div>
+            <div class="work-title">DFS Namespaces and DFS Replication</div>
+            <p class="work-blurb">DFS namespace moves while users kept their mapped drives. A namespace set Offline does not stop DFS Replication.</p>
+            <div class="work-tags"><span class="tag">DFS Namespaces</span><span class="tag">DFS Replication</span><span class="tag">file backup</span><span class="tag">Active Directory</span></div>
           </a>
         </li>
 <li>
           <a href="work/wazuh-endpoint-visibility.html">
-            <div class="work-title">Wazuh for endpoint / DNS visibility</div>
-            <p class="work-blurb">Agents via AD/GPO; DNS debug logs made usable.</p>
-            <div class="work-tags"><span class="tag">Wazuh</span><span class="tag">GPO agent rollout</span><span class="tag">Windows DNS logs</span><span class="tag">AD-aware deploy</span></div>
+            <div class="work-title">Wazuh agents and Windows DNS logs</div>
+            <p class="work-blurb">Wazuh agents deployed with Group Policy. Windows DNS debug logs parsed so they can be searched.</p>
+            <div class="work-tags"><span class="tag">Wazuh</span><span class="tag">Group Policy</span><span class="tag">Windows DNS</span><span class="tag">Active Directory</span></div>
           </a>
         </li>
 <li>
           <a href="work/ad-hygiene-laps.html">
-            <div class="work-title">AD hygiene and LAPS</div>
-            <p class="work-blurb">Stale computers, LAPS, and answerable local-admin paths.</p>
-            <div class="work-tags"><span class="tag">Active Directory</span><span class="tag">LAPS</span><span class="tag">stale computer objects</span><span class="tag">privilege tracing</span></div>
+            <div class="work-title">Active Directory cleanup and LAPS</div>
+            <p class="work-blurb">Inactive computer objects removed under a written change. Local administrator rights are an Active Directory group, with Windows LAPS.</p>
+            <div class="work-tags"><span class="tag">Active Directory</span><span class="tag">Windows LAPS</span><span class="tag">Group Policy</span><span class="tag">computer objects</span></div>
           </a>
         </li>
 <li>
           <a href="work/incident-hygiene.html">
-            <div class="work-title">Incident hygiene (EDR + national CERT)</div>
-            <p class="work-blurb">EDR and CERT intake without mixing unrelated stories.</p>
-            <div class="work-tags"><span class="tag">EDR</span><span class="tag">phishing</span><span class="tag">CERT intake</span><span class="tag">containment notes</span></div>
+            <div class="work-title">Endpoint incident handling</div>
+            <p class="work-blurb">EDR containment written down the same day. Unrelated detections stay separate until the evidence joins them.</p>
+            <div class="work-tags"><span class="tag">EDR</span><span class="tag">phishing</span><span class="tag">national CERT</span><span class="tag">Group Policy</span></div>
           </a>
         </li>
 <li>
           <a href="work/docs-as-ops.html">
-            <div class="work-title">Documentation as an operations system</div>
-            <p class="work-blurb">Daily log → changelog → reusable troubleshooting patterns.</p>
-            <div class="work-tags"><span class="tag">worklogs</span><span class="tag">runbooks</span><span class="tag">changelog</span><span class="tag">troubleshooting pattern library</span></div>
+            <div class="work-title">Runbooks and a change log</div>
+            <p class="work-blurb">A daily log, a change log, and runbooks. Troubleshooting notes are kept for fixes that will be needed again.</p>
+            <div class="work-tags"><span class="tag">runbooks</span><span class="tag">change log</span><span class="tag">troubleshooting notes</span></div>
           </a>
         </li>
       </ul>
@@ -122,16 +125,16 @@
     <section class="section" id="stack">
       <h2>Stack</h2>
       <ul class="stack">
-        <li>MikroTik / RouterOS</li>
-        <li>CAPsMAN Wi‑Fi</li>
-        <li>Active Directory · DNS · GPO</li>
+        <li>MikroTik RouterOS</li>
+        <li>CAPsMAN</li>
+        <li>Active Directory Domain Services, DNS, Group Policy</li>
         <li>WireGuard</li>
-        <li>Proxmox VE · PBS</li>
-        <li>Prometheus · Grafana</li>
-        <li>Ansible · Git</li>
+        <li>Proxmox VE, Proxmox Backup Server</li>
+        <li>Prometheus, Grafana, Alertmanager</li>
+        <li>Ansible, Git</li>
         <li>Wazuh</li>
-        <li>DFS / file services</li>
-        <li>EDR triage process</li>
+        <li>DFS Namespaces, DFS Replication</li>
+        <li>EDR</li>
       </ul>
     </section>
   </main>

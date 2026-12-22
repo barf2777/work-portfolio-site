@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Моніторинг на Prometheus і Grafana — Nikolai Karbovskyi</title>
+  <meta name="description" content="Prometheus і Grafana для IP управління з інвентаря RouterOS, нод Proxmox і хостів бекапу. Шлях у Slack перевірив одним контрольним алертом." />
+  <link rel="alternate" hreflang="en" href="../../work/fleet-observability.html" />
+  <link rel="alternate" hreflang="uk" href="fleet-observability.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">До вмісту</a>
+  <nav class="site-nav" aria-label="Основне">
+    <ul class="nav-links">
+      <li><a href="../index.html">На початок</a></li>
+      <li><a href="../index.html#work">Кейси</a></li>
+      <li><a href="../index.html#stack">Стек</a></li>
+    </ul>
+    <div class="lang-switch">
+      <a href="../../work/fleet-observability.html" hreflang="en" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="fleet-observability.html" hreflang="uk" lang="uk" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <header class="case-hero" id="main">
+    <a class="back" href="../index.html#work">← Кейси</a>
+    <h1>Моніторинг на Prometheus і Grafana</h1>
+    <div class="case-meta"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">RouterOS</span></div>
+  </header>
+  <article class="case-body">
+<h2>Масштаб</h2>
+<p>Метрики RouterOS з IP управління в Git (54 пристрої, 51 у роботі), плюс ноди Proxmox VE і хости бекапу · дашборди і сповіщення в Slack ставив Ansible</p>
+<h2>Ситуація</h2>
+<p>Моніторинг мережі вже стояв. Графіків по роутерах і гіпервізору на кожен день не було, тож про CPU і WAN дізнавався зі скарг. Частина сповіщень у Slack не доходила, частину типів було вимкнено.</p>
+<h2>Завдання</h2>
+<p>Поставити Prometheus і Grafana на ці хости, один раз спеціально вистрелити алертом у Slack і розгортати це Ansible.</p>
+<h2>Що зробив</h2>
+<ol>
+<li>Метрики RouterOS зав&#x27;язав на IP управління, щоб перейменування identity не обривало історію в Prometheus.</li>
+<li>Роутер додавав за адресою. Підмережу не сканував.</li>
+<li>Alertmanager слав у Slack. Шлях перевірив одним контрольним алертом.</li>
+<li>Дашборди показували пристрої, як лізи DHCP з&#x27;являються і відвалюються, і стан пірів WireGuard там, де він увімкнений.</li>
+<li>Паролі і ключі лежать в Ansible Vault. Плейбуки беруть інвентар із сусіднього репозиторію.</li>
+</ol>
+<h2>Результат</h2>
+<ul>
+<li>Дашборди і Slack показували хости, які не відповідають, диск і сигнали бекапу.</li>
+<li>Навантаження роутера і лізи DHCP було видно без WinBox на цьому пристрої.</li>
+<li>Плейбуки можна прогнати ще раз. Паролів і ключів у Git немає.</li>
+</ul>
+  </article>
+  <footer class="site-footer">
+    <div><strong>Nikolai Karbovskyi</strong> · системи і мережі</div>
+    <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
+  </footer>
+</body>
+</html>

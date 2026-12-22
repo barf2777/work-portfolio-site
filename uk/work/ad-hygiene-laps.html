@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Чистка Active Directory і Windows LAPS — Nikolai Karbovskyi</title>
+  <meta name="description" content="Неактивні computer objects прибрав окремою зміною. Локальний адміністратор — це група в Active Directory і Windows LAPS." />
+  <link rel="alternate" hreflang="en" href="../../work/ad-hygiene-laps.html" />
+  <link rel="alternate" hreflang="uk" href="ad-hygiene-laps.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">До вмісту</a>
+  <nav class="site-nav" aria-label="Основне">
+    <ul class="nav-links">
+      <li><a href="../index.html">На початок</a></li>
+      <li><a href="../index.html#work">Кейси</a></li>
+      <li><a href="../index.html#stack">Стек</a></li>
+    </ul>
+    <div class="lang-switch">
+      <a href="../../work/ad-hygiene-laps.html" hreflang="en" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="ad-hygiene-laps.html" hreflang="uk" lang="uk" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <header class="case-hero" id="main">
+    <a class="back" href="../index.html#work">← Кейси</a>
+    <h1>Чистка Active Directory і Windows LAPS</h1>
+    <div class="case-meta"><span class="tag">Active Directory</span><span class="tag">Windows LAPS</span><span class="tag">групові політики</span><span class="tag">computer objects</span></div>
+  </header>
+  <article class="case-body">
+<h2>Масштаб</h2>
+<p>Один ліс · 2 контролери домену</p>
+<h2>Ситуація</h2>
+<p>Облікові записи комп&#x27;ютерів лишались від ПК, які вже не входили в домен. Хто сидить у локальній групі Administrators, з Active Directory було не витягнути. Паролі локального адміністратора ніхто не вів.</p>
+<h2>Завдання</h2>
+<p>Прибрати неактивні computer objects зміною, яку записав, поставити Windows LAPS і видавати локального адміністратора окремою групою в Active Directory.</p>
+<h2>Що зробив</h2>
+<ol>
+<li>Неактивні computer objects спочатку вимикав, потім видаляв, і це записував.</li>
+<li>Поставив Windows LAPS так, щоб підтримка могла прочитати пароль локального адміністратора.</li>
+<li>Дивився вкладені групи. Знімок локальної групи Administrators — це не список.</li>
+<li>Право давав групою Active Directory. Окремі локальні облікові записи для адміністрування не залишав.</li>
+</ol>
+<h2>Результат</h2>
+<ul>
+<li>Неактивні computer objects прибирав тією самою процедурою.</li>
+<li>Локальний адміністратор — це група в Active Directory, пароль тримає Windows LAPS.</li>
+</ul>
+  </article>
+  <footer class="site-footer">
+    <div><strong>Nikolai Karbovskyi</strong> · системи і мережі</div>
+    <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
+  </footer>
+</body>
+</html>

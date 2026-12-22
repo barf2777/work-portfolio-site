@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nikolai Karbovskyi — системи і мережі</title>
+  <meta name="description" content="Адміністрування систем і мереж: Active Directory, MikroTik RouterOS, Proxmox VE, Prometheus." />
+  <link rel="alternate" hreflang="en" href="../index.html" />
+  <link rel="alternate" hreflang="uk" href="index.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">До вмісту</a>
+  <nav class="site-nav" aria-label="Основне">
+    <ul class="nav-links">
+      <li><a href="#work">Кейси</a></li>
+      <li><a href="#stack">Стек</a></li>
+    </ul>
+    <div class="lang-switch">
+      <a href="../index.html" hreflang="en" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="index.html" hreflang="uk" lang="uk" aria-current="page">UA</a>
+    </div>
+  </nav>
+
+  <main class="page" id="main">
+    <header class="page-header">
+      <h1>Nikolai Karbovskyi</h1>
+      <p>Адміністрування систем і мереж підприємства: Active Directory, MikroTik RouterOS, Proxmox VE, Prometheus.</p>
+      <p class="meta-line">Україна · EET · віддалено · англійська C1 (технічна)</p>
+    </header>
+
+    <section class="section" aria-label="Масштаб">
+      <ul class="figures">
+        <li>Вів у Git <strong>54</strong> пристрої RouterOS, з них <strong>51</strong> пристрій у роботі</li>
+        <li>На центральному роутері маршрутизувалось <strong>20</strong> VLAN</li>
+        <li>Вів кластер Proxmox VE на <strong>4</strong> ноди і окремий кластер для тестів</li>
+      </ul>
+    </section>
+
+    <section class="section" id="work">
+      <h2>Кейси</h2>
+      <ul class="work-list">
+<li>
+          <a href="work/vlan-ad-cutover.html">
+            <div class="work-title">Перенесення контролерів домену на окремий VLAN</div>
+            <p class="work-blurb">Переніс контролери домену і файлові сервери на окремий VLAN. Ззовні лишив адміністрування тільки через WireGuard.</p>
+            <div class="work-tags"><span class="tag">Active Directory</span><span class="tag">DNS</span><span class="tag">DFS</span><span class="tag">WireGuard</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/network-as-code.html">
+            <div class="work-title">Конфіги RouterOS в Git</div>
+            <p class="work-blurb">Плейбук Ansible знімає конфіг кожного RouterOS з інвентаря. Скрипт затирання прибирає паролі і шум CAPsMAN до того, як текст лягає в Git.</p>
+            <div class="work-tags"><span class="tag">RouterOS</span><span class="tag">Git</span><span class="tag">Ansible</span><span class="tag">CAPsMAN</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/backup-visibility.html">
+            <div class="work-title">Моніторинг бекапів</div>
+            <p class="work-blurb">Prometheus забирав метрики з хостів бекапу. firewalld пускав сервіс і різав TCP 9100.</p>
+            <div class="work-tags"><span class="tag">Proxmox Backup Server</span><span class="tag">node_exporter</span><span class="tag">firewalld</span><span class="tag">Prometheus</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/fleet-observability.html">
+            <div class="work-title">Моніторинг на Prometheus і Grafana</div>
+            <p class="work-blurb">Prometheus і Grafana для IP управління з інвентаря RouterOS, нод Proxmox і хостів бекапу. Шлях у Slack перевірив одним контрольним алертом.</p>
+            <div class="work-tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">RouterOS</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/capsman-wifi-fleet.html">
+            <div class="work-title">Wi-Fi на CAPsMAN</div>
+            <p class="work-blurb">SSID і клієнтські VLAN роздавав CAPsMAN. Одна зміна на контролері — це одна зміна.</p>
+            <div class="work-tags"><span class="tag">CAPsMAN</span><span class="tag">RouterOS</span><span class="tag">VLAN</span><span class="tag">DHCP</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/proxmox-cluster-lifecycle.html">
+            <div class="work-title">Кластер Proxmox VE</div>
+            <p class="work-blurb">Кластер Proxmox VE на 4 ноди, кворум, Proxmox Backup Server. Бекап вважав робочим після відновлення.</p>
+            <div class="work-tags"><span class="tag">Proxmox VE</span><span class="tag">кворум</span><span class="tag">Proxmox Backup Server</span><span class="tag">ZFS</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/file-services-migration.html">
+            <div class="work-title">DFS Namespaces і DFS Replication</div>
+            <p class="work-blurb">Переніс DFS, поки люди працювали зі звичними дисками. Namespace у стані Offline не зупиняє DFS Replication.</p>
+            <div class="work-tags"><span class="tag">DFS Namespaces</span><span class="tag">DFS Replication</span><span class="tag">файловий бекап</span><span class="tag">Active Directory</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/wazuh-endpoint-visibility.html">
+            <div class="work-title">Агенти Wazuh і логи DNS Windows</div>
+            <p class="work-blurb">Агенти Wazuh розставив груповою політикою. Debug-логи DNS Windows розбирав декодером, щоб їх можна було шукати.</p>
+            <div class="work-tags"><span class="tag">Wazuh</span><span class="tag">групові політики</span><span class="tag">DNS Windows</span><span class="tag">Active Directory</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/ad-hygiene-laps.html">
+            <div class="work-title">Чистка Active Directory і Windows LAPS</div>
+            <p class="work-blurb">Неактивні computer objects прибрав окремою зміною. Локальний адміністратор — це група в Active Directory і Windows LAPS.</p>
+            <div class="work-tags"><span class="tag">Active Directory</span><span class="tag">Windows LAPS</span><span class="tag">групові політики</span><span class="tag">computer objects</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/incident-hygiene.html">
+            <div class="work-title">Інциденти EDR</div>
+            <p class="work-blurb">Стримування по EDR записував того ж дня. Чужі спрацювання не зліплював, доки немає спільного сліду.</p>
+            <div class="work-tags"><span class="tag">EDR</span><span class="tag">фішинг</span><span class="tag">національний CERT</span><span class="tag">групові політики</span></div>
+          </a>
+        </li>
+<li>
+          <a href="work/docs-as-ops.html">
+            <div class="work-title">Інструкції і журнал змін</div>
+            <p class="work-blurb">Щоденний запис, журнал змін і інструкції. Окремо — нотатки про збої, які повторяться.</p>
+            <div class="work-tags"><span class="tag">інструкції</span><span class="tag">журнал змін</span><span class="tag">нотатки про збої</span></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="stack">
+      <h2>Стек</h2>
+      <ul class="stack">
+        <li>MikroTik RouterOS</li>
+        <li>CAPsMAN</li>
+        <li>Active Directory, DNS, групові політики</li>
+        <li>WireGuard</li>
+        <li>Proxmox VE, Proxmox Backup Server</li>
+        <li>Prometheus, Grafana, Alertmanager</li>
+        <li>Ansible, Git</li>
+        <li>Wazuh</li>
+        <li>DFS Namespaces, DFS Replication</li>
+        <li>EDR</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Nikolai Karbovskyi</strong> · системи і мережі</div>
+    <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
+  </footer>
+</body>
+</html>

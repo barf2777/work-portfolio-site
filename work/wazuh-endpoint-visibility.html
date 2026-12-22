@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wazuh for endpoint / DNS visibility — Nikolai Karbovskyi</title>
-  <meta name="description" content="Agents via AD/GPO; DNS debug logs made usable." />
+  <title>Wazuh agents and Windows DNS logs — Nikolai Karbovskyi</title>
+  <meta name="description" content="Wazuh agents deployed with Group Policy. Windows DNS debug logs parsed so they can be searched." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,33 +18,40 @@
       <li><a href="../index.html#work">Case studies</a></li>
       <li><a href="../index.html#stack">Stack</a></li>
     </ul>
+    <div class="lang-switch">
+      <a href="wazuh-endpoint-visibility.html" hreflang="en" lang="en" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../uk/work/wazuh-endpoint-visibility.html" hreflang="uk" lang="uk">UA</a>
+    </div>
   </nav>
   <header class="case-hero" id="main">
     <a class="back" href="../index.html#work">← Case studies</a>
-    <h1>Wazuh for endpoint / DNS visibility</h1>
-    <div class="case-meta"><span class="tag">Wazuh</span><span class="tag">GPO agent rollout</span><span class="tag">Windows DNS logs</span><span class="tag">AD-aware deploy</span></div>
-    <p class="case-scale"><span>Scale</span> domain-joined Windows estate across a multi-building campus · agents pushed via Group Policy rather than hand installs · manager running as a guest on the on-prem cluster</p>
+    <h1>Wazuh agents and Windows DNS logs</h1>
+    <div class="case-meta"><span class="tag">Wazuh</span><span class="tag">Group Policy</span><span class="tag">Windows DNS</span><span class="tag">Active Directory</span></div>
   </header>
   <article class="case-body">
+<h2>Scale</h2>
+<p>Wazuh agents deployed to domain-joined Windows PCs with Group Policy · the manager runs as a virtual machine on the Proxmox VE cluster</p>
 <h2>Situation</h2>
-<p>AV consoles alone left gaps in host visibility. Windows DNS debug logging was too noisy to use raw.</p>
+<p>The antivirus console did not show enough host activity. Windows DNS debug logs were too noisy to read as text.</p>
 <h2>Task</h2>
-<p>Deploy Wazuh on-prem, distribute agents via Active Directory mechanisms, and make DNS debug logs actionable.</p>
+<p>Run Wazuh on the campus, deploy the agents with Group Policy, and parse Windows DNS debug logs so they can be searched.</p>
 <h2>Approach</h2>
 <ol>
-<li>Stand up the stack on the hypervisor platform with AD integration in mind.</li>
-<li>Roll agents with GPO (or equivalent) rather than USB tours.</li>
-<li>Build/adjust decoders for Windows DNS debug — parsing is the product.</li>
-<li>Keep console/indexer recovery notes when the UI goes dark.</li>
+<li>Run the Wazuh manager as a virtual machine on the Proxmox VE cluster.</li>
+<li>Deploy agents with a Group Policy object, not by installing them one PC at a time.</li>
+<li>The decoder is the work. Without it, DNS debug logging only fills disk.</li>
+<li>Keep a recovery note for the indexer and the dashboard.</li>
 </ol>
 <h2>Result</h2>
 <ul>
-<li>Endpoint log path beyond AV; specific craft on a painful Microsoft log source.</li>
-<li>Documented recovery when dashboard/indexer misbehaves.</li>
+<li>Host logs are in Wazuh as well as in the antivirus console.</li>
+<li>Windows DNS debug logs are parsed.</li>
+<li>There is a recovery procedure for a down dashboard or indexer.</li>
 </ul>
   </article>
   <footer class="site-footer">
-    <div><strong>Nikolai Karbovskyi</strong> · anonymized on-prem campus work</div>
+    <div><strong>Nikolai Karbovskyi</strong> · systems and network</div>
     <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
   </footer>
 </body>

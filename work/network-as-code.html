@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Network as code (MikroTik fleet) — Nikolai Karbovskyi</title>
-  <meta name="description" content="Git-tracked RouterOS exports and inventory that matches live DHCP." />
+  <title>Git-tracked RouterOS configuration — Nikolai Karbovskyi</title>
+  <meta name="description" content="An Ansible playbook exports every RouterOS device in the inventory. A redaction script strips credentials and CAPsMAN noise before Git stores the text config." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,35 +18,41 @@
       <li><a href="../index.html#work">Case studies</a></li>
       <li><a href="../index.html#stack">Stack</a></li>
     </ul>
+    <div class="lang-switch">
+      <a href="network-as-code.html" hreflang="en" lang="en" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../uk/work/network-as-code.html" hreflang="uk" lang="uk">UA</a>
+    </div>
   </nav>
   <header class="case-hero" id="main">
     <a class="back" href="../index.html#work">← Case studies</a>
-    <h1>Network as code (MikroTik fleet)</h1>
-    <div class="case-meta"><span class="tag">RouterOS</span><span class="tag">Git</span><span class="tag">inventory</span><span class="tag">CAPsMAN</span><span class="tag">Ansible inventory coupling</span></div>
-    <p class="case-scale"><span>Scale</span> ~50 RouterOS devices (routers, switches, access points) · ~25 routed VLANs · single Ansible inventory shared with monitoring</p>
+    <h1>Git-tracked RouterOS configuration</h1>
+    <div class="case-meta"><span class="tag">RouterOS</span><span class="tag">Git</span><span class="tag">Ansible</span><span class="tag">CAPsMAN</span></div>
   </header>
   <article class="case-body">
+<h2>Scale</h2>
+<p>54 RouterOS devices in an Ansible inventory (routers, switches, and access points), 51 of them in service · the central router routed 20 VLANs · config backup and monitoring used the addresses in that inventory</p>
 <h2>Situation</h2>
-<p>Dozens of MikroTik devices across a campus: core routers, site edges, Wi‑Fi APs. Config lived in tribal knowledge and one-off WinBox sessions. Identity↔IP mismatches made monitoring and backups unreliable.</p>
+<p>The MikroTik devices were configured in WinBox. Nothing kept the previous config, so there was no way to see what had changed. Saving an export from each device by hand would also have put Wi-Fi passwords and SNMP communities into a text file. A change on CAPsMAN rewrites virtual wireless interfaces on every access point, so those files would have looked edited even when nobody opened the access point. The name set on a device often did not match the IP used to log in to it, so a config backup or a monitoring check connected to a different device than the one named in the list.</p>
 <h2>Task</h2>
-<p>Make router configuration reviewable and recoverable: Git-tracked exports, a single inventory of mgmt IPs, and a clear split between <strong>controller</strong> Wi‑Fi changes and <strong>edge</strong> local changes.</p>
+<p>One Ansible run pulls a text config from every device in an inventory file, Git stores a copy a person can diff, and config backup and monitoring use that same inventory so they connect to the device the name belongs to.</p>
 <h2>Approach</h2>
 <ol>
-<li><strong>Nightly (or on-demand) text exports</strong> into Git — human-diffable <code>.rsc</code>, not only binary backups.</li>
-<li><strong>Reconcile inventory vs live DHCP</strong> — fix wrong identity↔IP rows; treat “waiting” leases as offline, not mystery hosts.</li>
-<li><strong>CAPsMAN literacy</strong> — real Wi‑Fi edits live on the controller; CAP files that only show managed-wlan drift are sync echo, not fifteen separate changes.</li>
-<li><strong>Cross-repo coupling</strong> — backup inventory and monitoring inventory share mgmt IPs; adding a router means explicit IP args, not auto-discover magic.</li>
-<li><strong>Commit message discipline</strong> — name the intentional device/controller change; never paste PSKs or communities into Git messages.</li>
+<li>Wrote an Ansible playbook that reads a hosts inventory, one management IP per device. Once a day the playbook connects to each device and exports the config as a text <code>.rsc</code>. It also saves a binary RouterOS backup on disk for restore. Git receives the text file only, because a diff cannot be read from the binary backup.</li>
+<li>Wrote a redaction script and had the playbook run it on every export before the file Git stores is written. The script replaces passwords, keys, passphrases, and the SNMP community, so the text file does not keep them in the clear. On the access points it also removes CAPsMAN noise: status comments and the virtual wireless interfaces the controller rewrites. Without that removal, a change on the controller looks like a local edit on every access point.</li>
+<li>Compared the inventory with the DHCP leases on the central router. Where the name on the device and the address in the lease did not match, corrected the inventory. Config backup and monitoring then use the address that belongs to that device. A new device was added to the inventory by its management IP, and both jobs take the address from there.</li>
+<li>A Wi-Fi change was made on the CAPsMAN controller, and that export is the one reviewed in Git. The access-point file still changes when the controller writes its networks onto the AP. The redaction script removes those echoed interfaces, so the access-point file is not counted as a separate Wi-Fi edit. A separate change is only something edited on the device itself, such as a port, a bridge, or a VLAN.</li>
+<li>The commit message names the device or the controller and what changed. A nightly run with no intentional edit is one sync commit, not a change note for each of the 54 devices.</li>
 </ol>
 <h2>Result</h2>
 <ul>
-<li>Operators can answer “what changed on the core last week?” from Git history.</li>
-<li>Monitoring and backup targets stay aligned with the same mgmt addressing model.</li>
-<li>Wi‑Fi reviews focus on the controller, not noise on every AP export.</li>
+<li>A scheduled Ansible run writes the text configs. They are not exported from WinBox.</li>
+<li>The file in Git is the copy the redaction script wrote: credentials removed, CAPsMAN interface noise removed, so the diff is the change worth reading.</li>
+<li>Config backup and monitoring connect to the device whose name is in the inventory.</li>
 </ul>
   </article>
   <footer class="site-footer">
-    <div><strong>Nikolai Karbovskyi</strong> · anonymized on-prem campus work</div>
+    <div><strong>Nikolai Karbovskyi</strong> · systems and network</div>
     <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
   </footer>
 </body>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AD hygiene and LAPS — Nikolai Karbovskyi</title>
-  <meta name="description" content="Stale computers, LAPS, and answerable local-admin paths." />
+  <title>Active Directory cleanup and LAPS — Nikolai Karbovskyi</title>
+  <meta name="description" content="Inactive computer objects removed under a written change. Local administrator rights are an Active Directory group, with Windows LAPS." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,33 +18,39 @@
       <li><a href="../index.html#work">Case studies</a></li>
       <li><a href="../index.html#stack">Stack</a></li>
     </ul>
+    <div class="lang-switch">
+      <a href="ad-hygiene-laps.html" hreflang="en" lang="en" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../uk/work/ad-hygiene-laps.html" hreflang="uk" lang="uk">UA</a>
+    </div>
   </nav>
   <header class="case-hero" id="main">
     <a class="back" href="../index.html#work">← Case studies</a>
-    <h1>AD hygiene and LAPS</h1>
-    <div class="case-meta"><span class="tag">Active Directory</span><span class="tag">LAPS</span><span class="tag">stale computer objects</span><span class="tag">privilege tracing</span></div>
-    <p class="case-scale"><span>Scale</span> single forest, 2 domain controllers · ~40 Group Policy Objects inherited across tiers · inherited non-English install locale complicating built-in group names</p>
+    <h1>Active Directory cleanup and LAPS</h1>
+    <div class="case-meta"><span class="tag">Active Directory</span><span class="tag">Windows LAPS</span><span class="tag">Group Policy</span><span class="tag">computer objects</span></div>
   </header>
   <article class="case-body">
+<h2>Scale</h2>
+<p>One forest · 2 domain controllers</p>
 <h2>Situation</h2>
-<p>Directory drift: stale computer accounts, unclear local-admin paths, need for randomized local admin passwords.</p>
+<p>Computer accounts remained for PCs that no longer logged on. Membership of the local Administrators group could not be answered from Active Directory. Local administrator passwords were not managed.</p>
 <h2>Task</h2>
-<p>Clean inactive computers, introduce LAPS thinking, and make “who has admin?” answerable.</p>
+<p>Remove inactive computer objects under a written change, deploy Windows LAPS, and make local administrator rights a named Active Directory group.</p>
 <h2>Approach</h2>
 <ol>
-<li>Scripted/process cleanup of inactive computer objects with change control.</li>
-<li>Deploy or stage Windows LAPS with clear recovery story for helpdesk.</li>
-<li>Trace nested group rights instead of guessing from local Administrators screenshots.</li>
-<li>Prefer AD-group local admin over random local accounts.</li>
+<li>Disable inactive computer objects, then remove them, and record the change.</li>
+<li>Deploy Windows LAPS with a way for the helpdesk to read the local administrator password.</li>
+<li>Read nested group membership. A screenshot of the local Administrators group is not the list.</li>
+<li>Grant that right with an Active Directory group. Do not leave one-off local accounts for administration.</li>
 </ol>
 <h2>Result</h2>
 <ul>
-<li>Smaller attack surface from stale objects; clearer privilege model.</li>
-<li>Helpdesk-ready local admin recovery pattern.</li>
+<li>Inactive computer objects are removed on a repeatable pass.</li>
+<li>Local administrator access is an Active Directory group, and Windows LAPS holds the local administrator password.</li>
 </ul>
   </article>
   <footer class="site-footer">
-    <div><strong>Nikolai Karbovskyi</strong> · anonymized on-prem campus work</div>
+    <div><strong>Nikolai Karbovskyi</strong> · systems and network</div>
     <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
   </footer>
 </body>

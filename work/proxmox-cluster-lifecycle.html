@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Proxmox cluster lifecycle — Nikolai Karbovskyi</title>
-  <meta name="description" content="Quorum, PBS restores, and upgrade discipline on bare metal." />
+  <title>Proxmox VE cluster — Nikolai Karbovskyi</title>
+  <meta name="description" content="A 4-node Proxmox VE cluster with quorum, Proxmox Backup Server, and a restore before the backup is treated as good." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,34 +18,40 @@
       <li><a href="../index.html#work">Case studies</a></li>
       <li><a href="../index.html#stack">Stack</a></li>
     </ul>
+    <div class="lang-switch">
+      <a href="proxmox-cluster-lifecycle.html" hreflang="en" lang="en" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../uk/work/proxmox-cluster-lifecycle.html" hreflang="uk" lang="uk">UA</a>
+    </div>
   </nav>
   <header class="case-hero" id="main">
     <a class="back" href="../index.html#work">← Case studies</a>
-    <h1>Proxmox cluster lifecycle</h1>
-    <div class="case-meta"><span class="tag">Proxmox VE</span><span class="tag">quorum</span><span class="tag">PBS</span><span class="tag">upgrades</span><span class="tag">restore drills</span></div>
-    <p class="case-scale"><span>Scale</span> 4-node production cluster (~700 GB RAM, ~15 TB ZFS) plus a separate lab cluster · ~30 VMs and containers · Backup Server with scheduled datacenter jobs</p>
+    <h1>Proxmox VE cluster</h1>
+    <div class="case-meta"><span class="tag">Proxmox VE</span><span class="tag">quorum</span><span class="tag">Proxmox Backup Server</span><span class="tag">ZFS</span></div>
   </header>
   <article class="case-body">
+<h2>Scale</h2>
+<p>4-node production cluster, 768 GiB RAM, and a separate lab cluster · virtual machines backed up to Proxmox Backup Server on a schedule</p>
 <h2>Situation</h2>
-<p>On-prem workloads needed a real cluster (not a single tower), backups that could restore, and a path to major VE upgrades.</p>
+<p>The campus workloads needed more than one hypervisor node, backups that had actually been restored, and a planned path through a major Proxmox VE upgrade.</p>
 <h2>Task</h2>
-<p>Build and operate a multi-node Proxmox environment: quorum, backup to PBS, guest storage pitfalls, upgrade prep.</p>
+<p>Operate the cluster: quorum, backup to Proxmox Backup Server, guest storage, and upgrade preparation.</p>
 <h2>Approach</h2>
 <ol>
-<li>Add nodes carefully; use QDevice when even counts threaten quorum.</li>
-<li>Separate hypervisor backup (PBS) from file-level backup products.</li>
-<li>Practice restore — prune policy means nothing without a restore drill.</li>
-<li>Diagnose Windows-on-ZFS latency as storage+guest, not “Proxmox is slow.”</li>
-<li>Prep VE 9 upgrades with a checklist, not Friday-night hope.</li>
+<li>Add a node only with quorum accounted for. An even number of nodes gets a QDevice so the cluster does not depend on one link to keep majority.</li>
+<li>Proxmox Backup Server covers virtual machines. Share data stays on a file-level backup product.</li>
+<li>Restore a guest that matters before treating a backup job as good. A prune schedule is not a restore.</li>
+<li>Windows latency on ZFS was storage and guest configuration.</li>
+<li>Prepare the upgrade to Proxmox VE 9 from a checklist.</li>
 </ol>
 <h2>Result</h2>
 <ul>
-<li>Cluster capable of hosting identity/file/monitoring guests.</li>
-<li>Operator habit: backup green ≠ restore proven.</li>
+<li>The cluster runs the domain controllers, file services, and the monitoring virtual machines.</li>
+<li>A completed backup job is not treated as a proven restore.</li>
 </ul>
   </article>
   <footer class="site-footer">
-    <div><strong>Nikolai Karbovskyi</strong> · anonymized on-prem campus work</div>
+    <div><strong>Nikolai Karbovskyi</strong> · systems and network</div>
     <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
   </footer>
 </body>

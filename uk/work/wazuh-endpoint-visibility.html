@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Агенти Wazuh і логи DNS Windows — Nikolai Karbovskyi</title>
+  <meta name="description" content="Агенти Wazuh розставив груповою політикою. Debug-логи DNS Windows розбирав декодером, щоб їх можна було шукати." />
+  <link rel="alternate" hreflang="en" href="../../work/wazuh-endpoint-visibility.html" />
+  <link rel="alternate" hreflang="uk" href="wazuh-endpoint-visibility.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">До вмісту</a>
+  <nav class="site-nav" aria-label="Основне">
+    <ul class="nav-links">
+      <li><a href="../index.html">На початок</a></li>
+      <li><a href="../index.html#work">Кейси</a></li>
+      <li><a href="../index.html#stack">Стек</a></li>
+    </ul>
+    <div class="lang-switch">
+      <a href="../../work/wazuh-endpoint-visibility.html" hreflang="en" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="wazuh-endpoint-visibility.html" hreflang="uk" lang="uk" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <header class="case-hero" id="main">
+    <a class="back" href="../index.html#work">← Кейси</a>
+    <h1>Агенти Wazuh і логи DNS Windows</h1>
+    <div class="case-meta"><span class="tag">Wazuh</span><span class="tag">групові політики</span><span class="tag">DNS Windows</span><span class="tag">Active Directory</span></div>
+  </header>
+  <article class="case-body">
+<h2>Масштаб</h2>
+<p>Агенти Wazuh на доменні ПК Windows ставив груповою політикою · менеджер стояв віртуалкою на кластері Proxmox VE</p>
+<h2>Ситуація</h2>
+<p>Консоль антивіруса показувала мало того, що робиться на ПК. Debug-лог DNS Windows текстом не читається: його занадто багато.</p>
+<h2>Завдання</h2>
+<p>Підняти Wazuh, розставити агенти груповою політикою і розібрати debug-лог DNS Windows так, щоб по ньому можна було шукати.</p>
+<h2>Що зробив</h2>
+<ol>
+<li>Менеджер Wazuh поставив віртуалкою на кластері Proxmox VE.</li>
+<li>Агенти розставляв через групову політику, а не руками на кожному ПК.</li>
+<li>Вся робота тут у декодері. Без нього debug-лог DNS лише забиває диск.</li>
+<li>Записав, як піднімати indexer і дашборд.</li>
+</ol>
+<h2>Результат</h2>
+<ul>
+<li>Логи з ПК були і в Wazuh, і в консолі антивіруса.</li>
+<li>Debug-логи DNS Windows розбирав декодером.</li>
+<li>Є порядок, що робити, коли лежить дашборд або indexer.</li>
+</ul>
+  </article>
+  <footer class="site-footer">
+    <div><strong>Nikolai Karbovskyi</strong> · системи і мережі</div>
+    <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
+  </footer>
+</body>
+</html>

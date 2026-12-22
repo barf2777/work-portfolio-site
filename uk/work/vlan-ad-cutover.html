@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Перенесення контролерів домену на окремий VLAN — Nikolai Karbovskyi</title>
+  <meta name="description" content="Переніс контролери домену і файлові сервери на окремий VLAN. Ззовні лишив адміністрування тільки через WireGuard." />
+  <link rel="alternate" hreflang="en" href="../../work/vlan-ad-cutover.html" />
+  <link rel="alternate" hreflang="uk" href="vlan-ad-cutover.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">До вмісту</a>
+  <nav class="site-nav" aria-label="Основне">
+    <ul class="nav-links">
+      <li><a href="../index.html">На початок</a></li>
+      <li><a href="../index.html#work">Кейси</a></li>
+      <li><a href="../index.html#stack">Стек</a></li>
+    </ul>
+    <div class="lang-switch">
+      <a href="../../work/vlan-ad-cutover.html" hreflang="en" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="vlan-ad-cutover.html" hreflang="uk" lang="uk" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <header class="case-hero" id="main">
+    <a class="back" href="../index.html#work">← Кейси</a>
+    <h1>Перенесення контролерів домену на окремий VLAN</h1>
+    <div class="case-meta"><span class="tag">Active Directory</span><span class="tag">DNS</span><span class="tag">DFS</span><span class="tag">WireGuard</span></div>
+  </header>
+  <article class="case-body">
+<h2>Масштаб</h2>
+<p>20 VLAN з маршрутизацією на центральному роутері · 2 контролери домену · разом з ними переїхали файлові сервери і сервери застосунків</p>
+<h2>Ситуація</h2>
+<p>Контролери домену, файлові сервери і решта серверів стояли в одному VLAN з камерами і іншими пристроями, яким там не місце. З інтернету адміністрування ще було відкрите через dst-nat на RDP і SSH, разом із port-knock.</p>
+<h2>Завдання</h2>
+<p>Перенести контролери домену і основні файлові сервери на окремий VLAN, не зупиняючи роботу. RDP і SSH з інтернету закрити. Залишити адміністрування тільки через WireGuard.</p>
+<h2>Що зробив</h2>
+<ol>
+<li>Перед зміною адрес записав, що на них зав&#x27;язано: address-list на файрволі, <code>allowed-address</code> у пірів WireGuard і сайти Active Directory.</li>
+<li>Переносив чергами: спочатку сховища, потім сервери застосунків, потім пару контролерів домену. Оновив DNS-форвардери і NS-записи <code>_msdcs</code> на нові адреси.</li>
+<li>Старий статичний запис DNS на файловому сервері ламав secure channel і керування DFS, навіть коли обидва контролери домену відповідали. Де в програмі була прописана стара IP шари, вона не заводилась, аж поки цю адресу в ній не замінили.</li>
+<li>Прибрав dst-nat з WAN для RDP і SSH. UDP, який лишався відкритим з інтернету, залишив тільки на інтерфейсах VPN. Перед тим перевірив, що з камер ще є картинка і що VPN піднімається.</li>
+<li>Нового VLAN не було в списку LAN на центральному роутері, а DNS у контролерів домену дивиться саме на нього. Поки VLAN у тому списку немає, на внутрішні імена вони відповідають <code>NXDOMAIN</code>.</li>
+</ol>
+<h2>Результат</h2>
+<ul>
+<li>Контролери домену, основні файлові сервери і сервери застосунків переїхали на окремий VLAN. DHCP роздавав клієнтам DNS і NTP тільки цієї пари контролерів.</li>
+<li>Ззовні мережі адміністрування лишив через WireGuard. Правила dst-nat для RDP і SSH з WAN і port-knock прибрав.</li>
+<li>У нотатках до переносу записав те, що спершу виглядало як збій Active Directory, а було іншим: файл hosts перебивав DNS, VLAN-тег віртуалки на гіпервізорі не збігався з її адресою. Окремо: namespace DFS у стані Offline не зупиняє DFS Replication.</li>
+</ul>
+  </article>
+  <footer class="site-footer">
+    <div><strong>Nikolai Karbovskyi</strong> · системи і мережі</div>
+    <div><a href="https://github.com/barf2777">github.com/barf2777</a></div>
+  </footer>
+</body>
+</html>
