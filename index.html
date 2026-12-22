@@ -43,80 +43,10 @@
       <h2>Case studies</h2>
       <ul class="work-list">
 <li>
-          <a href="work/vlan-ad-cutover.html">
-            <div class="work-title">Active Directory and server VLAN cutover</div>
-            <p class="work-blurb">Moved domain controllers and file servers onto a dedicated VLAN. Remote administration is WireGuard only.</p>
-            <div class="work-tags"><span class="tag">Active Directory Domain Services</span><span class="tag">DNS</span><span class="tag">DFS</span><span class="tag">WireGuard</span></div>
-          </a>
-        </li>
-<li>
           <a href="work/network-as-code.html">
             <div class="work-title">Git-tracked RouterOS configuration</div>
             <p class="work-blurb">An Ansible playbook exports every RouterOS device in the inventory. A redaction script strips credentials and CAPsMAN noise before Git stores the text config.</p>
             <div class="work-tags"><span class="tag">RouterOS</span><span class="tag">Git</span><span class="tag">Ansible</span><span class="tag">CAPsMAN</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/backup-visibility.html">
-            <div class="work-title">Backup monitoring</div>
-            <p class="work-blurb">Prometheus scrapes of the backup hosts, including the firewalld hole that made a local exporter look down.</p>
-            <div class="work-tags"><span class="tag">Proxmox Backup Server</span><span class="tag">node_exporter</span><span class="tag">firewalld</span><span class="tag">Prometheus</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/fleet-observability.html">
-            <div class="work-title">Prometheus and Grafana monitoring</div>
-            <p class="work-blurb">Prometheus and Grafana for the RouterOS inventory, the Proxmox nodes, and the backup hosts. Slack alerts were fired once to prove the route.</p>
-            <div class="work-tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span><span class="tag">RouterOS</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/capsman-wifi-fleet.html">
-            <div class="work-title">CAPsMAN Wi-Fi</div>
-            <p class="work-blurb">SSIDs and client VLANs pushed from CAPsMAN. One controller change is one change.</p>
-            <div class="work-tags"><span class="tag">CAPsMAN</span><span class="tag">RouterOS</span><span class="tag">VLAN</span><span class="tag">DHCP</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/proxmox-cluster-lifecycle.html">
-            <div class="work-title">Proxmox VE cluster</div>
-            <p class="work-blurb">A 4-node Proxmox VE cluster with quorum, Proxmox Backup Server, and a restore before the backup is treated as good.</p>
-            <div class="work-tags"><span class="tag">Proxmox VE</span><span class="tag">quorum</span><span class="tag">Proxmox Backup Server</span><span class="tag">ZFS</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/file-services-migration.html">
-            <div class="work-title">DFS Namespaces and DFS Replication</div>
-            <p class="work-blurb">DFS namespace moves while users kept their mapped drives. A namespace set Offline does not stop DFS Replication.</p>
-            <div class="work-tags"><span class="tag">DFS Namespaces</span><span class="tag">DFS Replication</span><span class="tag">file backup</span><span class="tag">Active Directory</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/wazuh-endpoint-visibility.html">
-            <div class="work-title">Wazuh agents and Windows DNS logs</div>
-            <p class="work-blurb">Wazuh agents deployed with Group Policy. Windows DNS debug logs parsed so they can be searched.</p>
-            <div class="work-tags"><span class="tag">Wazuh</span><span class="tag">Group Policy</span><span class="tag">Windows DNS</span><span class="tag">Active Directory</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/ad-hygiene-laps.html">
-            <div class="work-title">Active Directory cleanup and LAPS</div>
-            <p class="work-blurb">Inactive computer objects removed under a written change. Local administrator rights are an Active Directory group, with Windows LAPS.</p>
-            <div class="work-tags"><span class="tag">Active Directory</span><span class="tag">Windows LAPS</span><span class="tag">Group Policy</span><span class="tag">computer objects</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/incident-hygiene.html">
-            <div class="work-title">Endpoint incident handling</div>
-            <p class="work-blurb">EDR containment written down the same day. Unrelated detections stay separate until the evidence joins them.</p>
-            <div class="work-tags"><span class="tag">EDR</span><span class="tag">phishing</span><span class="tag">national CERT</span><span class="tag">Group Policy</span></div>
-          </a>
-        </li>
-<li>
-          <a href="work/docs-as-ops.html">
-            <div class="work-title">Runbooks and a change log</div>
-            <p class="work-blurb">A daily log, a change log, and runbooks. Troubleshooting notes are kept for fixes that will be needed again.</p>
-            <div class="work-tags"><span class="tag">runbooks</span><span class="tag">change log</span><span class="tag">troubleshooting notes</span></div>
           </a>
         </li>
       </ul>
